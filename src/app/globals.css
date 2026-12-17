@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), sans-serif;
+  --font-serif: var(--font-instrument-serif), serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-18px) rotate(4deg); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes arrive {
+  from { transform: translateY(35px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes quote-in {
+  from { transform: translateX(16px) rotate(1deg); }
+  to { transform: translateX(0) rotate(0); }
+}
+
+@keyframes sculpture {
+  0%, 100% { transform: rotate(-8deg) scaleX(1); }
+  50% { transform: rotate(14deg) scaleX(.8); }
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 650; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes levitate {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes line-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes breathe {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.18; }
+}
+
+@keyframes sound {
+  0%, 100% { transform: scaleY(.55); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes letter-drift {
+  0%, 65%, 100% { translate: 0 0; }
+  80% { translate: 0 -9px; }
+}

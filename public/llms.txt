@@ -1,0 +1,31 @@
+# Quinova IT Solutions
+
+> Quinova IT Solutions is a creative technology studio building websites, web applications, UI/UX design systems, mobile apps, AI solutions, and digital brands.
+
+## Overview
+- Brand: Quinova IT Solutions (Quinova)
+- Website: https://quinova-portfolio.vercel.app
+- Contact Email: solutions@quinova.tech
+- Positioning: "Independent minds. Extraordinary outcomes. We turn bold ideas into digital impact."
+
+## Core Capabilities
+1. **Web development** (Websites / Web apps / E-commerce): Fast, scalable, and beautifully engineered digital experiences.
+2. **UI/UX & digital design** (Research / Interfaces / Prototyping): Human-centered interfaces connecting business goals with user needs.
+3. **App development** (iOS / Android / Cross-platform): Intuitive mobile experiences built for everyday impact.
+4. **AI & intelligent solutions** (Automation / AI integration / Analytics): Purpose-built intelligent tools that help businesses work smarter.
+5. **Branding & digital growth** (Identity / Strategy / Digital marketing): Distinctive brand identities and thoughtful growth strategies.
+
+## Studio Principles & Process
+- Principles: Curiosity ("Start with a better question"), Craft ("Care lives in the details"), Connection ("Make it mean something").
+- Process: 01 Discover -> 02 Imagine -> 03 Create -> 04 Launch.
+
+## Selected Projects
+Full showcase route: https://quinova-portfolio.vercel.app/projects
+- **SR Artémore** — Fashion & Beauty · E-commerce (Development)
+- **Singh Medicals** — Medical · E-commerce (Development)
+- **Snifora** — Pets Accessories · E-commerce (Development)
+- **Vendrax** — Fashion & Lifestyle · E-commerce (Branding)
+
+## Key Pages
+- [Home](https://quinova-portfolio.vercel.app/): Studio overview, capabilities, process, selected explorations, perspective notes, and project inquiry form.
+- [Selected Projects](https://quinova-portfolio.vercel.app/projects): Filterable showcase of Quinova's live e-commerce and branding projects.
