@@ -19,7 +19,7 @@ export default function SiteFooter() {
     "min-h-11 inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300";
 
   return (
-    <footer className="relative overflow-hidden bg-[#25202e] px-6 pb-20 pt-16 text-[#efecf4] md:px-12 lg:px-20">
+    <footer className="relative overflow-hidden bg-[#25202e] px-6 pb-24 pt-16 text-[#efecf4] md:px-12 md:pb-20 lg:px-20">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-60 left-1/2 h-[550px] w-[850px] -translate-x-1/2 rounded-[50%] bg-[#7952d8]/25 blur-[100px] motion-safe:animate-[breathe_10s_ease-in-out_infinite]"

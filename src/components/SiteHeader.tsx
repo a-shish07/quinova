@@ -12,12 +12,13 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const { openContact } = useContactModal();
 
-  const linkClass =
-    "min-h-11 inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600";
+  const focusClass =
+    "min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600";
+  const linkClass = `${focusClass} inline-flex items-center`;
 
   return (
-    <header className="relative z-20 mx-auto flex max-w-[1440px] items-center justify-between px-4 py-5 md:px-12 lg:px-20">
-      <Link href="/" className={`${linkClass} gap-0`}>
+    <header className="relative z-20 mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-5 md:px-12 lg:px-20">
+      <Link href="/" className={`${linkClass} shrink-0 gap-0`}>
         <div className="flex h-14 w-12 items-center justify-start">
           <LogoIcon
             width={40}
@@ -40,22 +41,22 @@ export default function SiteHeader() {
 
       <nav
         aria-label="Main navigation"
-        className="hidden items-center gap-8 text-sm md:flex"
+        className="hidden items-center gap-4 text-sm md:flex lg:gap-8"
       >
         <Link
-          className={`${linkClass} transition-colors hover:text-violet-700`}
+          className={`${linkClass} whitespace-nowrap transition-colors hover:text-violet-700`}
           href="/#about"
         >
           About
         </Link>
         <Link
-          className={`${linkClass} transition-colors hover:text-violet-700`}
+          className={`${linkClass} whitespace-nowrap transition-colors hover:text-violet-700`}
           href="/#services"
         >
           Services
         </Link>
         <Link
-          className={`${linkClass} transition-colors hover:text-violet-700 ${
+          className={`${linkClass} whitespace-nowrap transition-colors hover:text-violet-700 ${
             pathname?.startsWith("/projects") ? "font-medium text-[#7952d8]" : ""
           }`}
           href="/projects"
@@ -63,7 +64,7 @@ export default function SiteHeader() {
           Our work
         </Link>
         <Link
-          className={`${linkClass} transition-colors hover:text-violet-700`}
+          className={`${linkClass} whitespace-nowrap transition-colors hover:text-violet-700`}
           href="/#testimonials"
         >
           Testimonials
@@ -76,7 +77,7 @@ export default function SiteHeader() {
           trackEvent("cta_click", { location: "navbar_desktop" });
           openContact();
         }}
-        className={`${linkClass} hidden gap-2 rounded-full border border-[#bebbc5] px-2 text-sm transition-colors hover:border-[#7952d8] hover:text-[#7952d8] md:flex md:gap-7 md:px-5`}
+        className={`${focusClass} hidden shrink-0 items-center whitespace-nowrap rounded-full border border-[#bebbc5] text-sm transition-colors hover:border-[#7952d8] hover:text-[#7952d8] md:inline-flex md:gap-3 md:px-4 lg:gap-7 lg:px-5`}
       >
         Let’s talk <Arrow diagonal />
       </button>
@@ -85,7 +86,7 @@ export default function SiteHeader() {
         type="button"
         aria-expanded={menu}
         onClick={() => setMenu(!menu)}
-        className={`${linkClass} px-3 text-sm md:hidden`}
+        className={`${focusClass} inline-flex shrink-0 items-center whitespace-nowrap px-3 text-sm md:hidden`}
       >
         {menu ? "Close −" : "Menu +"}
         <span className="sr-only"> navigation</span>
