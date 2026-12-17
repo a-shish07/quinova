@@ -90,53 +90,55 @@ export default function SelectedExplorations({
             className={`min-w-0 ${filter === "All work" && i % 2 ? "md:mt-24" : ""}`}
           >
             <article className="group">
-              <button
-                type="button"
-                onClick={() => setSelected(selected === i ? null : i)}
-                aria-expanded={selected === i}
-                aria-label={`Explore ${p.name} concept`}
-                className={`relative flex h-[360px] w-full items-center justify-center overflow-hidden rounded-[24px] focus-visible:ring-2 focus-visible:ring-violet-600 md:h-[430px] ${p.color}`}
-              >
+              <div className="relative">
                 <span
                   aria-hidden="true"
-                  className="absolute left-6 top-5 z-10 text-xs uppercase tracking-[.15em]"
+                  className="pointer-events-none absolute left-6 top-5 z-10 text-xs uppercase tracking-[.15em]"
                 >
                   Website / 0{i + 1}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="absolute right-6 top-5 text-xs"
+                  className="pointer-events-none absolute right-6 top-5 z-10 text-xs"
                 >
                   © QUINOVA
                 </span>
-                <span
-                  aria-hidden="true"
-                  className="absolute h-72 w-72 rounded-full border border-black/10 transition-transform duration-1000 group-hover:scale-150"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute h-96 w-96 rounded-full border border-dashed border-black/10 motion-safe:animate-[spin_70s_linear_infinite]"
-                />
-                <Tilt className="relative flex w-full items-center justify-center">
-                  <div
-                    className="flex w-full items-center justify-center motion-safe:animate-[levitate_8s_ease-in-out_infinite]"
-                    style={{ animationDelay: `${i * -2}s` }}
-                  >
-                    <Image
-                      src={p.image}
-                      alt={`${p.name} — ${p.type} website screenshot`}
-                      width={p.width}
-                      height={p.height}
-                      priority={showFilters && i < 2}
-                      sizes="(max-width: 768px) 90vw, 42vw"
-                      className="relative z-[2] h-[85%] w-[90%] rounded-xl object-contain shadow-2xl transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                </Tilt>
-                <span className="absolute bottom-5 right-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#f8f7f3] text-xs transition-all duration-500 group-hover:rotate-[-15deg] group-hover:bg-[#7952d8] group-hover:text-white">
-                  Explore <span aria-hidden="true">↗</span>
-                </span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setSelected(selected === i ? null : i)}
+                  aria-expanded={selected === i}
+                  aria-label={`Explore ${p.name} concept`}
+                  className={`relative flex h-[360px] w-full items-center justify-center overflow-hidden rounded-[24px] focus-visible:ring-2 focus-visible:ring-violet-600 md:h-[430px] ${p.color}`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute h-72 w-72 rounded-full border border-black/10 transition-transform duration-1000 group-hover:scale-150"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute h-96 w-96 rounded-full border border-dashed border-black/10 motion-safe:animate-[spin_70s_linear_infinite]"
+                  />
+                  <Tilt className="relative flex w-full items-center justify-center">
+                    <div
+                      className="flex w-full items-center justify-center motion-safe:animate-[levitate_8s_ease-in-out_infinite]"
+                      style={{ animationDelay: `${i * -2}s` }}
+                    >
+                      <Image
+                        src={p.image}
+                        alt={`${p.name} — ${p.type} website screenshot`}
+                        width={p.width}
+                        height={p.height}
+                        priority={showFilters && i < 2}
+                        sizes="(max-width: 768px) 90vw, 42vw"
+                        className="relative z-[2] h-[85%] w-[90%] rounded-xl object-contain shadow-2xl transition-transform duration-700 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  </Tilt>
+                  <span className="absolute bottom-5 right-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#f8f7f3] text-xs transition-all duration-500 group-hover:rotate-[-15deg] group-hover:bg-[#7952d8] group-hover:text-white">
+                    Explore <span aria-hidden="true">↗</span>
+                  </span>
+                </button>
+              </div>
               <div className="mt-5 flex items-start gap-4">
                 <span className="pt-1 font-serif text-3xl italic text-[#7952d8]">
                   0{i + 1}
