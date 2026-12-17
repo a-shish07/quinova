@@ -1,8 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import { SITE_EMAIL, serviceOptions } from "@/lib/site-data";
+import { trackEvent } from "@/lib/analytics";
+import {
+  SITE_EMAIL,
+  SITE_PHONE_DISPLAY,
+  SITE_PHONE_HREF,
+  SITE_WHATSAPP_URL,
+  serviceOptions,
+} from "@/lib/site-data";
 
 interface ContactFormProps {
   defaultService?: string;
@@ -13,6 +21,7 @@ interface ContactFormProps {
 interface SubmitResult {
   referenceId: string;
   deliveredVia: "email" | "webhook" | "recorded";
+  autoReplySent: boolean;
   name: string;
   email: string;
   service: string;
@@ -26,7 +35,10 @@ export default function ContactForm({
 }: ContactFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [service, setService] = useState(defaultService || serviceOptions[0]);
+  const [phone, setPhone] = useState("");
+  const [service, setService] = useState<string>(
+    defaultService || serviceOptions[0],
+  );
   const [brief, setBrief] = useState("");
   const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -45,6 +57,7 @@ export default function ContactForm({
 
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
+    const trimmedPhone = phone.trim();
     const trimmedBrief = brief.trim();
 
     if (trimmedName.length < 2) {
@@ -68,6 +81,7 @@ export default function ContactForm({
           JSON.stringify({
             name: trimmedName,
             email: trimmedEmail,
+            phone: trimmedPhone,
             service,
             brief: trimmedBrief,
             createdAt: new Date().toISOString(),
@@ -83,6 +97,7 @@ export default function ContactForm({
         body: JSON.stringify({
           name: trimmedName,
           email: trimmedEmail,
+          phone: trimmedPhone,
           service,
           brief: trimmedBrief,
           website,
@@ -94,19 +109,23 @@ export default function ContactForm({
         error?: string;
         referenceId?: string;
         deliveredVia?: "email" | "webhook" | "recorded";
+        autoReplySent?: boolean;
       };
 
       if (!res.ok || !data.ok) {
         setError(
           data.error ||
-            `Could not submit right now. Please email ${SITE_EMAIL} directly.`,
+            `Could not submit right now. Please email ${SITE_EMAIL} or call ${SITE_PHONE_DISPLAY}.`,
         );
         return;
       }
 
+      trackEvent("contact_form_submit", { service });
+
       setResult({
         referenceId: data.referenceId || "QN-BRIEF",
         deliveredVia: data.deliveredVia || "recorded",
+        autoReplySent: Boolean(data.autoReplySent),
         name: trimmedName,
         email: trimmedEmail,
         service,
@@ -115,7 +134,7 @@ export default function ContactForm({
       onSubmitted?.();
     } catch {
       setError(
-        `Network error while submitting. Your draft is saved locally—please email ${SITE_EMAIL}.`,
+        `Network error while submitting. Your draft is saved locally—please email ${SITE_EMAIL} or message us on WhatsApp.`,
       );
     } finally {
       setSubmitting(false);
@@ -127,6 +146,7 @@ export default function ContactForm({
     setError("");
     setName("");
     setEmail("");
+    setPhone("");
     setBrief("");
   }
 
@@ -134,7 +154,7 @@ export default function ContactForm({
     const mailtoHref = `mailto:${SITE_EMAIL}?subject=${encodeURIComponent(
       `[${result.referenceId}] Project Inquiry: ${result.service}`,
     )}&body=${encodeURIComponent(
-      `Hi Quinova team,\n\nName: ${result.name}\nEmail: ${result.email}\nCapability: ${result.service}\nReference: ${result.referenceId}\n\nProject brief:\n${result.brief}`,
+      `Hi Quinova IT Solutions,\n\nName: ${result.name}\nEmail: ${result.email}\nCapability: ${result.service}\nReference: ${result.referenceId}\n\nProject brief:\n${result.brief}`,
     )}`;
 
     return (
@@ -155,13 +175,27 @@ export default function ContactForm({
         </h3>
         <p className="mt-2 text-sm leading-6 text-[#655c70]">
           {result.deliveredVia === "email" || result.deliveredVia === "webhook"
-            ? `Your inquiry for ${result.service} has been delivered to the Quinova team.`
-            : `Your inquiry for ${result.service} has been validated and saved (Ref: ${result.referenceId}). You can also open your email client below to send it directly to ${SITE_EMAIL}.`}
+            ? `Your inquiry for ${result.service} has been delivered to our team${
+                result.autoReplySent
+                  ? `, and a confirmation email was sent to ${result.email}.`
+                  : "."
+              }`
+            : `Your inquiry for ${result.service} has been validated and saved (Ref: ${result.referenceId}). For immediate assistance, message us on WhatsApp or open your email client below.`}
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <a
-            href={mailtoHref}
+            href={SITE_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent("whatsapp_click", { location: "form_success" })}
             className="inline-flex min-h-11 items-center rounded-full bg-[#7952d8] px-5 text-sm text-white transition-colors hover:bg-[#6039b9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
+          >
+            Chat on WhatsApp ↗
+          </a>
+          <a
+            href={mailtoHref}
+            onClick={() => trackEvent("email_click", { location: "form_success" })}
+            className="inline-flex min-h-11 items-center rounded-full border border-[#bfb3cf] px-5 text-sm text-[#513a75] transition-colors hover:bg-[#e5dcf0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
           >
             Email {SITE_EMAIL} ↗
           </a>
@@ -217,7 +251,7 @@ export default function ContactForm({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Alex Morgan"
-            className="mt-2 min-h-11 w-full rounded border border-[#bfb3cf] bg-[#faf8fc] px-3 text-[#25242a] placeholder:text-[#8b8197] focus-visible:outline-violet-600"
+            className="mt-2 min-h-11 w-full rounded border border-[#bfb3cf] bg-[#faf8fc] px-3 text-[#25242a] placeholder:text-[#70657d] focus-visible:outline-violet-600"
           />
         </label>
 
@@ -231,26 +265,41 @@ export default function ContactForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="alex@company.com"
-            className="mt-2 min-h-11 w-full rounded border border-[#bfb3cf] bg-[#faf8fc] px-3 text-[#25242a] placeholder:text-[#8b8197] focus-visible:outline-violet-600"
+            className="mt-2 min-h-11 w-full rounded border border-[#bfb3cf] bg-[#faf8fc] px-3 text-[#25242a] placeholder:text-[#70657d] focus-visible:outline-violet-600"
           />
         </label>
       </div>
 
-      <label className="mt-5 block text-sm text-[#25242a]">
-        What are we building?
-        <select
-          name="service"
-          value={service}
-          onChange={(e) => setService(e.target.value)}
-          className="mt-2 min-h-11 w-full rounded border border-[#bfb3cf] bg-[#faf8fc] px-3 text-[#25242a] focus-visible:outline-violet-600"
-        >
-          {serviceOptions.map((opt) => (
-            <option key={opt} value={opt}>
-              {opt}
-            </option>
-          ))}
-        </select>
-      </label>
+      <div className="mt-5 grid gap-5 sm:grid-cols-2">
+        <label className="text-sm text-[#25242a]">
+          Phone / WhatsApp (optional)
+          <input
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="+91 98765 43210"
+            className="mt-2 min-h-11 w-full rounded border border-[#bfb3cf] bg-[#faf8fc] px-3 text-[#25242a] placeholder:text-[#70657d] focus-visible:outline-violet-600"
+          />
+        </label>
+
+        <label className="text-sm text-[#25242a]">
+          What are we building?
+          <select
+            name="service"
+            value={service}
+            onChange={(e) => setService(e.target.value)}
+            className="mt-2 min-h-11 w-full rounded border border-[#bfb3cf] bg-[#faf8fc] px-3 text-[#25242a] focus-visible:outline-violet-600"
+          >
+            {serviceOptions.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
 
       <label className="mt-5 block text-sm text-[#25242a]">
         What are you imagining?
@@ -261,15 +310,24 @@ export default function ContactForm({
           value={brief}
           onChange={(e) => setBrief(e.target.value)}
           placeholder="Tell us about your goals, timeline, or product vision..."
-          className="mt-2 w-full rounded border border-[#bfb3cf] bg-[#faf8fc] p-3 text-[#25242a] placeholder:text-[#8b8197] focus-visible:outline-violet-600"
+          className="mt-2 w-full rounded border border-[#bfb3cf] bg-[#faf8fc] p-3 text-[#25242a] placeholder:text-[#70657d] focus-visible:outline-violet-600"
         />
       </label>
 
-      {error && (
-        <p
-          role="alert"
-          className="mt-3 text-sm font-medium text-[#9f234b]"
+      <p className="mt-3 text-xs leading-5 text-[#5a5066]">
+        By submitting, you agree to our{" "}
+        <Link
+          href="/privacy"
+          className="font-medium text-[#513a75] underline underline-offset-2"
         >
+          Privacy Policy
+        </Link>{" "}
+        and consent to Quinova IT Solutions contacting you regarding your
+        inquiry.
+      </p>
+
+      {error && (
+        <p role="alert" className="mt-3 text-sm font-medium text-[#9f234b]">
           {error}
         </p>
       )}
@@ -282,12 +340,31 @@ export default function ContactForm({
         >
           {submitting ? "Sending brief..." : "Send project brief ↗"}
         </button>
-        <a
-          href={`mailto:${SITE_EMAIL}`}
-          className="text-xs text-[#655c70] underline decoration-[#bfb3cf] underline-offset-4 hover:text-[#513a75]"
-        >
-          Or email {SITE_EMAIL}
-        </a>
+        <div className="flex flex-wrap items-center gap-4 text-xs text-[#5a5066]">
+          <a
+            href={SITE_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent("whatsapp_click", { location: "contact_form" })}
+            className="underline decoration-[#bfb3cf] underline-offset-4 hover:text-[#513a75]"
+          >
+            WhatsApp
+          </a>
+          <a
+            href={SITE_PHONE_HREF}
+            onClick={() => trackEvent("phone_click", { location: "contact_form" })}
+            className="underline decoration-[#bfb3cf] underline-offset-4 hover:text-[#513a75]"
+          >
+            {SITE_PHONE_DISPLAY}
+          </a>
+          <a
+            href={`mailto:${SITE_EMAIL}`}
+            onClick={() => trackEvent("email_click", { location: "contact_form" })}
+            className="underline decoration-[#bfb3cf] underline-offset-4 hover:text-[#513a75]"
+          >
+            {SITE_EMAIL}
+          </a>
+        </div>
       </div>
     </form>
   );

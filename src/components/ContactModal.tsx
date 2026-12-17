@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { SITE_LOCATION } from "@/lib/site-data";
 import ContactForm from "./ContactForm";
 import { useContactModal } from "./ui/Primitives";
 
@@ -41,6 +42,7 @@ export default function ContactModal() {
           <div>
             <p className="flex items-center gap-2 text-xs uppercase tracking-[.18em] text-[#6b49a3]">
               <span className="h-2 w-2 rounded-full bg-[#7952d8]" /> Let’s talk
+              · {SITE_LOCATION}
             </p>
             <h2
               id="contact-modal-title"

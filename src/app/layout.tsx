@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Instrument_Serif } from "next/font/google";
 import type { ReactNode } from "react";
+import AnalyticsAndConsent from "@/components/AnalyticsAndConsent";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -29,24 +30,28 @@ export const viewport: Viewport = {
   themeColor: "#f8f7f3",
 };
 
+const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
+const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_SHORT_NAME} — Creative Technology Studio & IT Solutions`,
-    template: `%s | ${SITE_SHORT_NAME}`,
+    default: `${SITE_NAME} — Web, App, Software & Digital Studio in Lucknow`,
+    template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   keywords: [
-    "Quinova",
     "Quinova IT Solutions",
-    "creative technology studio",
-    "web development",
-    "UI/UX design",
-    "app development",
-    "AI solutions",
-    "e-commerce development",
-    "digital branding",
+    "Quinova Lucknow",
+    "website development Lucknow",
+    "e-commerce development India",
+    "UI/UX design studio",
+    "web applications",
+    "custom software development",
+    "mobile app development",
+    "digital marketing",
+    "website maintenance",
   ],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
@@ -63,17 +68,17 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${SITE_SHORT_NAME} — We Turn Bold Ideas Into Digital Impact`,
+    title: `${SITE_NAME} — We Turn Bold Ideas Into Digital Impact`,
     description: SITE_DESCRIPTION,
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: `${SITE_NAME} — We turn bold ideas into digital impact.`,
+        alt: `${SITE_NAME} — Lucknow, India`,
       },
     ],
   },
@@ -94,6 +99,16 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  ...(gscVerification || bingVerification
+    ? {
+        verification: {
+          ...(gscVerification ? { google: gscVerification } : {}),
+          ...(bingVerification
+            ? { other: { "msvalidate.01": bingVerification } }
+            : {}),
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -106,7 +121,10 @@ export default function RootLayout({
       lang="en"
       className={`${dmSans.variable} ${instrumentSerif.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <AnalyticsAndConsent />
+      </body>
     </html>
   );
 }
