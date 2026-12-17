@@ -4,11 +4,11 @@ const isProd = process.env.NODE_ENV === "production";
 
 const cspHeader = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"}`,
+  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"} https://www.googletagmanager.com https://www.clarity.ms`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://www.google-analytics.com https://www.clarity.ms",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.clarity.ms",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -19,8 +19,35 @@ const cspHeader = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
+  trailingSlash: false,
   images: {
     unoptimized: true,
+  },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "www.quinova.tech",
+          },
+        ],
+        destination: "https://quinova.tech/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "www.quinova-portfolio.vercel.app",
+          },
+        ],
+        destination: "https://quinova-portfolio.vercel.app/:path*",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [

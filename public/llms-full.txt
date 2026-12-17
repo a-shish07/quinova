@@ -1,0 +1,48 @@
+# Quinova IT Solutions — Full Studio & Services Profile
+
+> Quinova IT Solutions is an independent creative technology studio based in Lucknow, Uttar Pradesh, India. We turn bold ideas into digital impact through strategy, human-centered design, and scalable engineering.
+
+## Canonical Business Identity (NAP)
+- **Name**: Quinova IT Solutions
+- **Website**: https://quinova-portfolio.vercel.app
+- **Location**: Lucknow, Uttar Pradesh, India (26.8467° N, 80.9462° E)
+- **Email**: solutions@quinova.tech
+- **Phone / WhatsApp**: +91 63896 00624
+
+## Services Offered
+1. **Website Development**: Fast, responsive, SEO-ready business and portfolio websites engineered with modern web frameworks.
+2. **E-commerce Development**: Custom online storefronts with clear product discovery, mobile-friendly checkout, and scalable catalog architecture.
+3. **UI/UX Design**: User research, wireframing, interactive prototyping, and accessible interface design systems.
+4. **Web Applications**: Interactive, full-stack web applications tailored to complex workflows and customer portals.
+5. **Custom Software**: Bespoke business software and workflow automation built around operational requirements.
+6. **Mobile App Development**: iOS, Android, and cross-platform mobile applications designed for reliability and everyday usability.
+7. **Digital Marketing**: Technical SEO, brand positioning, and digital growth strategies designed to attract qualified leads.
+8. **Website Maintenance**: Ongoing security updates, performance monitoring, uptime checks, backups, and feature iterations.
+
+## Studio Principles & Process
+- **Principles**:
+  - *Curiosity*: Start with a better question.
+  - *Craft*: Care lives in the details.
+  - *Connection*: Make it mean something.
+- **Delivery Process**:
+  1. *01 Discover*: Listen, question, and define what makes the idea worth building.
+  2. *02 Imagine*: Connect strategy and imagination for a distinctive direction.
+  3. *03 Create*: Iterative design and engineering shaped by client feedback.
+  4. *04 Launch*: Refinement, QA, SEO/performance hardening, and handover.
+
+## Selected Project Case Studies
+1. **SR Artémore** (`/projects/sr-artemore`) — Fashion & Beauty · E-commerce (Development)
+2. **Singh Medicals** (`/projects/singh-medicals`) — Medical · E-commerce (Development)
+3. **Snifora** (`/projects/snifora`) — Pets Accessories · E-commerce (Development)
+4. **Vendrax** (`/projects/vendrax`) — Fashion & Lifestyle · E-commerce (Branding)
+
+## Frequently Asked Questions
+- **Pricing**: Custom milestone or fixed-scope proposals based on project scope and complexity.
+- **Timelines**: 2–4 weeks for company websites; 4–12+ weeks for e-commerce, web applications, mobile apps, or custom software.
+- **Maintenance**: Dedicated Website Maintenance plans cover security patches, Core Web Vitals, uptime monitoring, and updates.
+- **Ownership**: Clients receive ownership of custom project source code and deliverables upon agreed completion and final payment.
+- **Service Area**: Based in Lucknow, Uttar Pradesh, India; serving clients across India and worldwide remotely.
+
+## Legal & Governance
+- Privacy Policy: https://quinova-portfolio.vercel.app/privacy
+- Terms of Service: https://quinova-portfolio.vercel.app/terms
