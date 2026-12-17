@@ -1,11 +1,13 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import ContactModal from "./ContactModal";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 import { ContactModalContext, MotionContext } from "./ui/Primitives";
+
+const ContactModal = dynamic(() => import("./ContactModal"), { ssr: false });
 
 export default function SiteShell({ children }: { children: ReactNode }) {
   const [motion, setMotion] = useState(true);
@@ -58,7 +60,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
           <main id="main-content">{children}</main>
 
           <SiteFooter />
-          <ContactModal />
+          {modalOpen && <ContactModal />}
         </div>
       </ContactModalContext.Provider>
     </MotionContext.Provider>

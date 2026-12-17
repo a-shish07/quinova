@@ -1,11 +1,24 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useState } from "react";
-import { SITE_EMAIL, quotes, services } from "@/lib/site-data";
-import ContactForm from "./ContactForm";
+import { trackEvent } from "@/lib/analytics";
+import {
+  SITE_EMAIL,
+  SITE_LOCATION,
+  SITE_MAPS_URL,
+  SITE_PHONE_DISPLAY,
+  SITE_PHONE_HREF,
+  SITE_WHATSAPP_URL,
+  faqs,
+  quotes,
+  services,
+} from "@/lib/site-data";
 import SelectedExplorations from "./SelectedExplorations";
 import { Arrow, Reveal, Tilt, useContactModal } from "./ui/Primitives";
+
+const ContactForm = dynamic(() => import("./ContactForm"), { ssr: false });
 
 const principles = [
   {
@@ -147,7 +160,7 @@ function Journey() {
 
 function OrbitalArt() {
   return (
-    <Tilt className="relative flex h-[390px] w-full items-center justify-center md:h-[530px]">
+    <Tilt className="relative flex h-[390px] w-full items-center justify-center [contain:layout_style] md:h-[530px]">
       <div className="pointer-events-none absolute inset-5 rounded-[50%] border border-[#dcd0ec]/70 [transform:rotate(-25deg)_scaleY(.8)]" />
       <div className="pointer-events-none absolute inset-10 motion-safe:animate-[spin_35s_linear_infinite]">
         <span className="absolute left-8 top-12 h-5 w-5 rounded-full bg-gradient-to-br from-[#d5c4ff] to-[#7650ca] shadow-[0_5px_20px_#7952d855]" />
@@ -289,9 +302,18 @@ function CapabilityArt({ index }: { index: number }) {
   );
 }
 
+const serviceModalMapping = [
+  "Website Development",
+  "UI/UX Design",
+  "Mobile App Development",
+  "Custom Software",
+  "Digital Marketing",
+] as const;
+
 export default function HomeSections() {
   const [service, setService] = useState(0);
   const [quote, setQuote] = useState(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [formOpen, setFormOpen] = useState(false);
   const { openContact } = useContactModal();
 
@@ -311,7 +333,7 @@ export default function HomeSections() {
               <span className="h-2 w-2 rounded-full bg-[#7752de] motion-safe:animate-pulse" />{" "}
               Independent minds. Extraordinary outcomes.
             </p>
-            <h1 className="text-[60px] font-medium leading-[1.03] tracking-[-.065em] sm:text-[78px] md:text-[88px] lg:text-[96px] xl:text-[108px]">
+            <h1 className="text-[52px] font-medium leading-[1.03] tracking-[-.065em] sm:text-[78px] md:text-[88px] lg:text-[96px] xl:text-[108px]">
               <span className="block motion-safe:animate-[arrive_800ms_ease-out_both]">
                 We turn
                 <span
@@ -350,6 +372,7 @@ export default function HomeSections() {
               <Link
                 className={`${linkClass} group gap-8 rounded-full bg-[#7952d8] py-3.5 pl-6 pr-5 text-sm text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#6039b9] hover:shadow-[0_12px_25px_#7952d833]`}
                 href="/projects"
+                onClick={() => trackEvent("cta_click", { location: "hero_work" })}
               >
                 Explore our work{" "}
                 <Arrow
@@ -383,7 +406,7 @@ export default function HomeSections() {
       </section>
 
       <div
-        className="overflow-hidden border-y border-[#e0d9ec] bg-[#eee9f6] py-5"
+        className="overflow-hidden border-y border-[#e0d9ec] bg-[#eee9f6] py-5 [contain:layout_style]"
         aria-label="Design. Develop. Disrupt. Repeat."
       >
         <div className="flex w-max items-center gap-9 text-2xl font-medium tracking-tight text-[#6a4aa5] motion-safe:animate-[marquee_35s_linear_infinite]">
@@ -473,7 +496,7 @@ export default function HomeSections() {
                 and intelligent technology to the same table.
               </p>
             </Reveal>
-            <Reveal className="grid grid-cols-2 gap-5">
+            <Reveal className="grid gap-5 sm:grid-cols-2">
               {[
                 [
                   "01",
@@ -593,7 +616,14 @@ export default function HomeSections() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => openContact(services[service].title)}
+                  onClick={() => {
+                    trackEvent("cta_click", {
+                      location: `capability_${services[service].number}`,
+                    });
+                    openContact(
+                      serviceModalMapping[service] ?? "Website Development",
+                    );
+                  }}
                   className="mt-7 flex min-h-11 w-full items-center justify-between border-t border-[#79628f] pt-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c7a5fb]"
                 >
                   Let’s build something remarkable <Arrow diagonal />
@@ -738,6 +768,64 @@ export default function HomeSections() {
       </section>
 
       <section
+        id="faq"
+        aria-labelledby="faq-heading"
+        className="mx-auto max-w-[1440px] border-b border-[#e5deee] px-6 py-20 md:px-12 lg:px-20"
+      >
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <div>
+            <p className="text-xs uppercase tracking-[.18em] text-[#6b49a3]">
+              Common questions
+            </p>
+            <h2
+              id="faq-heading"
+              className="mt-4 text-3xl font-medium tracking-[-.04em] md:text-5xl"
+            >
+              Clarity before{" "}
+              <span className="font-serif italic text-[#7952d8]">
+                we begin.
+              </span>
+            </h2>
+            <p className="mt-4 max-w-sm text-sm leading-7 text-[#67646c]">
+              Straightforward answers about timelines, pricing, maintenance, and
+              working with Quinova IT Solutions from Lucknow or remotely.
+            </p>
+          </div>
+          <div className="divide-y divide-[#ddd5e6] border-y border-[#ddd5e6]">
+            {faqs.map((item, idx) => (
+              <div key={item.question}>
+                <button
+                  type="button"
+                  aria-expanded={openFaq === idx}
+                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                  className="flex min-h-16 w-full items-center justify-between gap-4 py-4 text-left text-base font-medium text-[#25242a] transition-colors hover:text-[#7952d8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
+                >
+                  <span>{item.question}</span>
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 font-mono text-lg text-[#7952d8]"
+                  >
+                    {openFaq === idx ? "−" : "+"}
+                  </span>
+                </button>
+                <div
+                  className={`grid transition-[grid-template-rows] duration-300 ${
+                    openFaq === idx ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="pb-5 pr-8 text-sm leading-7 text-[#655c70]">
+                      {item.answer}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
         id="contact"
         className="relative mx-auto max-w-[1440px] px-6 py-24 md:px-12 lg:px-20"
       >
@@ -777,9 +865,11 @@ export default function HomeSections() {
           </h2>
           <button
             type="button"
-            onClick={() => setFormOpen(!formOpen)}
+            onClick={() => {
+              trackEvent("cta_click", { location: "contact_circle" });
+              setFormOpen(!formOpen);
+            }}
             aria-expanded={formOpen}
-            aria-label="Start a project"
             className="group relative flex h-36 w-36 items-center justify-center rounded-full bg-[#7952d8] text-white transition-transform duration-500 hover:scale-110 focus-visible:ring-2 focus-visible:ring-violet-600 md:mr-6 md:h-44 md:w-44"
           >
             <span className="absolute -inset-3 rounded-full border border-dashed border-[#b19acb] motion-safe:animate-[spin_35s_linear_infinite]" />
@@ -789,10 +879,11 @@ export default function HomeSections() {
                 className="h-9 w-9 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1"
               />
               Let’s create
+              <span className="sr-only"> — open project inquiry form</span>
             </span>
           </button>
         </Reveal>
-        <div className="mt-10 flex flex-wrap items-center gap-x-12 gap-y-3">
+        <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-3">
           <button
             type="button"
             onClick={() => setFormOpen(!formOpen)}
@@ -802,9 +893,34 @@ export default function HomeSections() {
           </button>
           <a
             className={`${linkClass} text-sm text-[#6b6273]`}
+            href={SITE_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent("whatsapp_click", { location: "contact_section" })}
+          >
+            WhatsApp ↗
+          </a>
+          <a
+            className={`${linkClass} text-sm text-[#6b6273]`}
+            href={SITE_PHONE_HREF}
+            onClick={() => trackEvent("phone_click", { location: "contact_section" })}
+          >
+            {SITE_PHONE_DISPLAY} ↗
+          </a>
+          <a
+            className={`${linkClass} text-sm text-[#6b6273]`}
             href={`mailto:${SITE_EMAIL}`}
+            onClick={() => trackEvent("email_click", { location: "contact_section" })}
           >
             {SITE_EMAIL} ↗
+          </a>
+          <a
+            className={`${linkClass} text-sm text-[#6b6273]`}
+            href={SITE_MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {SITE_LOCATION} ↗
           </a>
         </div>
         {formOpen && <ContactForm />}

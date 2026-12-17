@@ -1,13 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { SITE_EMAIL } from "@/lib/site-data";
+import { trackEvent } from "@/lib/analytics";
+import {
+  SITE_EMAIL,
+  SITE_LOCATION,
+  SITE_MAPS_URL,
+  SITE_NAME,
+  SITE_PHONE_DISPLAY,
+  SITE_PHONE_HREF,
+  SITE_WHATSAPP_URL,
+} from "@/lib/site-data";
 import { Arrow, Reveal, useContactModal } from "./ui/Primitives";
 
 export default function SiteFooter() {
   const { openContact } = useContactModal();
   const linkClass =
-    "min-h-11 inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600";
+    "min-h-11 inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300";
 
   return (
     <footer className="relative overflow-hidden bg-[#25202e] px-6 pb-20 pt-16 text-[#efecf4] md:px-12 lg:px-20">
@@ -27,12 +36,47 @@ export default function SiteFooter() {
               could start with{" "}
               <a
                 href={`mailto:${SITE_EMAIL}`}
+                onClick={() => trackEvent("email_click", { location: "footer_cta" })}
                 className="group relative inline-block min-h-11 font-serif text-4xl italic text-[#d1b1ff] focus-visible:ring-2 focus-visible:ring-violet-300"
               >
                 a hello.
                 <span className="absolute bottom-0 left-0 h-px w-full origin-left bg-[#b699dc] transition-transform duration-300 group-hover:scale-x-75" />
               </a>
             </h2>
+            <address className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs not-italic text-slate-300">
+              <span>{SITE_NAME}</span>
+              <a
+                href={SITE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-[#6f5d84] underline-offset-4 hover:text-[#d1b8ec]"
+              >
+                {SITE_LOCATION}
+              </a>
+              <a
+                href={SITE_PHONE_HREF}
+                onClick={() => trackEvent("phone_click", { location: "footer" })}
+                className="underline decoration-[#6f5d84] underline-offset-4 hover:text-[#d1b8ec]"
+              >
+                {SITE_PHONE_DISPLAY}
+              </a>
+              <a
+                href={SITE_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("whatsapp_click", { location: "footer" })}
+                className="underline decoration-[#6f5d84] underline-offset-4 hover:text-[#d1b8ec]"
+              >
+                WhatsApp
+              </a>
+              <a
+                href={`mailto:${SITE_EMAIL}`}
+                onClick={() => trackEvent("email_click", { location: "footer_nap" })}
+                className="underline decoration-[#6f5d84] underline-offset-4 hover:text-[#d1b8ec]"
+              >
+                {SITE_EMAIL}
+              </a>
+            </address>
           </div>
           <div className="flex flex-wrap justify-between gap-8 md:pl-10">
             <nav
@@ -68,7 +112,10 @@ export default function SiteFooter() {
               </Link>
               <button
                 type="button"
-                onClick={() => openContact()}
+                onClick={() => {
+                  trackEvent("cta_click", { location: "footer_say_hello" });
+                  openContact();
+                }}
                 className={`${linkClass} group justify-between gap-3 text-slate-300 transition-colors hover:text-[#d1b8ec]`}
               >
                 Say hello
@@ -79,7 +126,10 @@ export default function SiteFooter() {
             </nav>
             <button
               type="button"
-              onClick={() => openContact()}
+              onClick={() => {
+                trackEvent("cta_click", { location: "footer_circle" });
+                openContact();
+              }}
               aria-label="Start something extraordinary"
               className="group flex h-24 w-24 items-center justify-center rounded-full border border-[#8d70aa] bg-[#3c2d4d] text-[#dac3f8] transition-all duration-500 hover:rotate-45 hover:bg-[#7952d8] focus-visible:ring-2 focus-visible:ring-violet-300"
             >
@@ -93,8 +143,8 @@ export default function SiteFooter() {
           </span>
           <a
             href="#"
-            aria-label="Quinova back to top"
-            className="group flex items-center justify-between text-[clamp(64px,17vw,245px)] font-medium leading-[.95] tracking-[-.075em] focus-visible:ring-2 focus-visible:ring-violet-300"
+            aria-label="quinova back to top"
+            className="group flex items-center justify-between text-[clamp(56px,17vw,245px)] font-medium leading-[.95] tracking-[-.075em] focus-visible:ring-2 focus-visible:ring-violet-300"
           >
             <span className="inline-flex">
               {"quinova".split("").map((letter, i) => (
@@ -107,7 +157,10 @@ export default function SiteFooter() {
                 </span>
               ))}
             </span>
-            <span className="ml-2 inline-block text-[.7em] text-[#bca0ff] motion-safe:animate-[spin_35s_linear_infinite]">
+            <span
+              aria-hidden="true"
+              className="ml-2 inline-block text-[.7em] text-[#bca0ff] motion-safe:animate-[spin_35s_linear_infinite]"
+            >
               ✳
             </span>
           </a>
@@ -115,12 +168,22 @@ export default function SiteFooter() {
         </Reveal>
         <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-300">
           <span suppressHydrationWarning>
-            © {new Date().getFullYear()} Quinova. All rights reserved.
+            © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
           </span>
-          <span className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#c7a5fb] motion-safe:animate-pulse" />{" "}
-            Made of curiosity, code & a little magic.
-          </span>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link
+              href="/privacy"
+              className="inline-flex min-h-11 items-center hover:text-[#d1b8ec] focus-visible:ring-2 focus-visible:ring-violet-300"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/terms"
+              className="inline-flex min-h-11 items-center hover:text-[#d1b8ec] focus-visible:ring-2 focus-visible:ring-violet-300"
+            >
+              Terms of Service
+            </Link>
+          </div>
           <a
             href="#"
             className="inline-flex min-h-11 items-center gap-3 focus-visible:ring-2 focus-visible:ring-violet-300"

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { projects } from "@/lib/site-data";
 import { Arrow, Reveal, Tilt, useContactModal } from "./ui/Primitives";
 
@@ -96,14 +97,26 @@ export default function SelectedExplorations({
                 aria-label={`Explore ${p.name} concept`}
                 className={`relative flex h-[360px] w-full items-center justify-center overflow-hidden rounded-[24px] focus-visible:ring-2 focus-visible:ring-violet-600 md:h-[430px] ${p.color}`}
               >
-                <span className="absolute left-6 top-5 z-10 text-xs uppercase tracking-[.15em]">
+                <span
+                  aria-hidden="true"
+                  className="absolute left-6 top-5 z-10 text-xs uppercase tracking-[.15em]"
+                >
                   Website / 0{i + 1}
                 </span>
-                <span className="absolute right-6 top-5 text-xs">
+                <span
+                  aria-hidden="true"
+                  className="absolute right-6 top-5 text-xs"
+                >
                   © QUINOVA
                 </span>
-                <span className="absolute h-72 w-72 rounded-full border border-black/10 transition-transform duration-1000 group-hover:scale-150" />
-                <span className="absolute h-96 w-96 rounded-full border border-dashed border-black/10 motion-safe:animate-[spin_70s_linear_infinite]" />
+                <span
+                  aria-hidden="true"
+                  className="absolute h-72 w-72 rounded-full border border-black/10 transition-transform duration-1000 group-hover:scale-150"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute h-96 w-96 rounded-full border border-dashed border-black/10 motion-safe:animate-[spin_70s_linear_infinite]"
+                />
                 <Tilt className="relative flex w-full items-center justify-center">
                   <div
                     className="flex w-full items-center justify-center motion-safe:animate-[levitate_8s_ease-in-out_infinite]"
@@ -114,13 +127,14 @@ export default function SelectedExplorations({
                       alt={`${p.name} — ${p.type} website screenshot`}
                       width={p.width}
                       height={p.height}
+                      priority={showFilters && i < 2}
                       sizes="(max-width: 768px) 90vw, 42vw"
                       className="relative z-[2] h-[85%] w-[90%] rounded-xl object-contain shadow-2xl transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
                 </Tilt>
                 <span className="absolute bottom-5 right-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#f8f7f3] text-xs transition-all duration-500 group-hover:rotate-[-15deg] group-hover:bg-[#7952d8] group-hover:text-white">
-                  Explore ↗
+                  Explore <span aria-hidden="true">↗</span>
                 </span>
               </button>
               <div className="mt-5 flex items-start gap-4">
@@ -142,20 +156,31 @@ export default function SelectedExplorations({
                   <span className="mb-2 block text-xs uppercase tracking-wider text-[#6b49a3]">
                     Behind the concept
                   </span>
-                  {p.description}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openContact(
-                        p.category === "Branding"
-                          ? "Branding & digital growth"
-                          : "Web development",
-                      )
-                    }
-                    className="mt-3 flex min-h-11 items-center gap-3 font-medium text-[#6740b2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
-                  >
-                    Build something like this <Arrow />
-                  </button>
+                  <p>{p.whatWasBuilt}</p>
+                  <div className="mt-4 flex flex-wrap items-center gap-5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        trackEvent("cta_click", {
+                          location: `project_${p.slug}`,
+                        });
+                        openContact(
+                          p.category === "Branding"
+                            ? "Digital Marketing"
+                            : "E-commerce Development",
+                        );
+                      }}
+                      className="flex min-h-11 items-center gap-3 font-medium text-[#6740b2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
+                    >
+                      Build something like this <Arrow />
+                    </button>
+                    <Link
+                      href={`/projects/${p.slug}`}
+                      className="inline-flex min-h-11 items-center text-xs font-medium text-[#513a75] underline decoration-[#bfb3cf] underline-offset-4 hover:text-[#7952d8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
+                    >
+                      Read case study ↗
+                    </Link>
+                  </div>
                 </div>
               )}
             </article>
